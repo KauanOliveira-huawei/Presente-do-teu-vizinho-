@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Aniversário, Emily Sophia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rosa: #e8a0b0;
+      --vinho: #6b1a2a;
+      --vinho-escuro: #3d0d18;
+      --vinho-medio: #8b2438;
+      --creme: #fdf0f3;
+      --texto: #f5dde3;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--vinho-escuro);
+      color: var(--texto);
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── TELA INICIAL ── */
+    #inicio {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 2rem;
+      background: radial-gradient(ellipse at center, #6b1a2a 0%, #1a040b 100%);
+      overflow: hidden;
+    }
+
+    #inicio::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Ccircle cx='200' cy='200' r='180' fill='none' stroke='rgba(232,160,176,0.06)' stroke-width='1'/%3E%3Ccircle cx='200' cy='200' r='140' fill='none' stroke='rgba(232,160,176,0.04)' stroke-width='1'/%3E%3C/svg%3E") center/cover;
+      pointer-events: none;
+    }
+
+    .lua-sangue {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%, #c0392b, #6b1a2a, #1a040b);
+      box-shadow: 0 0 60px rgba(192, 57, 43, 0.5), 0 0 120px rgba(107, 26, 42, 0.3);
+      margin-bottom: 2rem;
+      animation: pulsar 4s ease-in-out infinite;
+    }
+
+    @keyframes pulsar {
+      0%, 100% { box-shadow: 0 0 60px rgba(192,57,43,0.5), 0 0 120px rgba(107,26,42,0.3); }
+      50% { box-shadow: 0 0 80px rgba(192,57,43,0.8), 0 0 160px rgba(107,26,42,0.5); }
+    }
+
+    .nome-topo {
+      font-family: 'Pinyon Script', cursive;
+      font-size: clamp(3rem, 8vw, 6rem);
+      color: var(--rosa);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 0 30px rgba(232,160,176,0.4);
+    }
+
+    .feliz-aniversario {
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(245,221,227,0.6);
+      margin-bottom: 3rem;
+    }
+
+    .foto-container {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 3px solid var(--rosa);
+      overflow: hidden;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 0 40px rgba(232,160,176,0.2);
+      background: var(--vinho);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: rgba(245,221,227,0.4);
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .foto-container img {
+      width: 110%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50px;
+    }
+
+    .btn-comecar {
+      background: transparent;
+      border: 1px solid var(--rosa);
+      color: var(--rosa);
+      padding: 0.9rem 2.5rem;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 50px;
+      transition: all 0.4s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-comecar:hover {
+      background: var(--rosa);
+      color: var(--vinho-escuro);
+    }
+
+    /* ── SEÇÕES ── */
+    .secao {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 5rem 2rem;
+      position: relative;
+    }
+
+    .secao:nth-child(even) {
+      background: rgba(107,26,42,0.15);
+    }
+
+    .secao-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--rosa);
+      opacity: 0.7;
+      margin-bottom: 1rem;
+    }
+
+    .secao-titulo {
+      font-family: 'Pinyon Script', cursive;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      color: var(--rosa);
+      text-align: center;
+      margin-bottom: 2rem;
+      text-shadow: 0 0 20px rgba(232,160,176,0.3);
+    }
+
+    .secao-texto {
+      max-width: 640px;
+      text-align: center;
+      line-height: 1.9;
+      font-size: 1.05rem;
+      color: rgba(245,221,227,0.8);
+    }
+
+    .divisor {
+      width: 60px;
+      height: 1px;
+      background: var(--rosa);
+      opacity: 0.4;
+      margin: 2rem auto;
+    }
+
+    /* ── SEÇÃO FOTOS ── */
+    .grade-fotos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      max-width: 700px;
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    .foto-item {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      background: var(--vinho);
+      border: 1px solid rgba(232,160,176,0.2);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: rgba(245,221,227,0.3);
+      text-align: center;
+      padding: 0.5rem;
+      transition: transform 0.3s;
+    }
+
+    .foto-item:hover { transform: scale(1.03); }
+    .foto-item img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── CARTA ── */
+    #carta {
+      background: radial-gradient(ellipse at center, rgba(107,26,42,0.3) 0%, transparent 70%);
+    }
+
+    .carta-container {
+      max-width: 640px;
+      width: 100%;
+      background: rgba(107,26,42,0.2);
+      border: 1px solid rgba(232,160,176,0.15);
+      border-radius: 12px;
+      padding: 3rem 3rem;
+      position: relative;
+    }
+
+    .carta-container::before {
+      content: '❤';
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 28px;
+      color: var(--rosa);
+      filter: drop-shadow(0 0 10px rgba(232,160,176,0.5));
+    }
+
+    .carta-texto {
+      font-family: 'Pinyon Script', cursive;
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      line-height: 1.8;
+      color: var(--texto);
+      text-align: center;
+    }
+
+    /* ── FINAL ── */
+    #final {
+      background: radial-gradient(ellipse at center, #3d0d18 0%, #0d0205 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .frase-final {
+      font-family: 'Pinyon Script', cursive;
+      font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+      color: var(--rosa);
+      text-align: center;
+      max-width: 600px;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 0 20px rgba(232,160,176,0.3);
+    }
+
+    .mensagem-final {
+      font-size: 0.95rem;
+      letter-spacing: 0.1em;
+      color: rgba(245,221,227,0.5);
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    /* ── FOGOS ── */
+    #fogos-canvas {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visivel {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TELA INICIAL -->
+  <section id="inicio">
+    <div class="lua-sangue"></div>
+    <h1 class="nome-topo">Emily Sophia</h1>
+    <p class="feliz-aniversario">✦ Feliz Aniversário ✦</p>
+    <div class="foto-container">
+      <img src="sophi7.jpg">
+    </div>
+    <a href="#conhecemos" class="btn-comecar">Clique para começar</a>
+  </section>
+
+  <!-- SEÇÃO 1 -->
+  <section class="secao" id="conhecemos">
+    <p class="secao-label reveal">Como tudo começou</p>
+    <h2 class="secao-titulo reveal">Uma lua de sangue e pega-pega</h2>
+    <div class="divisor reveal"></div>
+    <p class="secao-texto reveal">
+      Desde a infância, vizinhos de vida e de rua. Foi numa tarde de brincadeira — um pega-pega simples como tantos outros — que o destino quis presentear aquela noite com algo raro: uma lua de sangue no céu. Dois vizinhos, uma lua vermelha, e uma amizade que o tempo não apagou.
+    </p>
+  </section>
+
+  <!-- SEÇÃO 2 -->
+  <section class="secao" id="fotos">
+    <p class="secao-label reveal">Memórias</p>
+    <h2 class="secao-titulo reveal">Fotos e Lembranças</h2>
+    <div class="divisor reveal"></div>
+    <div class="grade-fotos reveal">
+      <div class="foto-item"><span><img src="sophi1.jpg"></span></div>
+      <div class="foto-item"><span><img src="SOPHI2.jpg"></span></div>
+      <div class="foto-item"><span><img src="SOPHI3.jpg"></span></div>
+      <div class="foto-item"><span><img src="SOPHI4.jpg"></span></div>
+      <div class="foto-item"><span><img src="SOPHI5.jpg"></span></div>
+      <div class="foto-item"><span><img src="SOPHI6.jpg"></span></div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 3 — CARTA -->
+  <section class="secao" id="carta">
+    <p class="secao-label reveal">Uma carta para você</p>
+    <h2 class="secao-titulo reveal">Do seu vizinho</h2>
+    <div class="divisor reveal"></div>
+    <div class="carta-container reveal">
+      <p class="carta-texto">
+        Eu infelizmente não tenho o pataco para te dar algo de grande riqueza, mas não vou deixar passar em branco. Fiz esse site para você como presente de aniversário, o tempo foi curto para fazer isso e certamente dava para fazer muito melhor, mas saiba que foi feito com carinho e pela enorme consideração que possuo por você desde a infância. Então fiz esse projetinho especialmente para você. Feliz Aniversário minha amiga parceira da quebrada, te desejo tudo de bom — você bem merece. Seu vizinho está aqui por você sempre. TMJ minha amiga. I love. ❤️
+      </p>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="secao" id="final">
+    <canvas id="fogos-canvas"></canvas>
+    <p class="secao-label reveal">✦</p>
+    <p class="frase-final reveal">"Entre códigos e lembranças, nasceu uma forma diferente de dizer: feliz aniversário."</p>
+    <div class="divisor reveal"></div>
+    <p class="secao-texto reveal">Espero que seu novo ciclo seja incrível.</p>
+    <p class="mensagem-final reveal">— Com carinho, seu vizinho 🌙</p>
+  </section>
+
+  <script>
+    // ── SCROLL REVEAL ──
+    const revelar = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visivel');
+      });
+    }, { threshold: 0.15 });
+    revelar.forEach(el => observer.observe(el));
+
+    // ── FOGOS DE ARTIFÍCIO ──
+    const canvas = document.getElementById('fogos-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function resize() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    class Particula {
+      constructor(x, y, cor) {
+        this.x = x; this.y = y;
+        this.cor = cor;
+        this.vx = (Math.random() - 0.5) * 6;
+        this.vy = (Math.random() - 0.5) * 6 - 2;
+        this.alpha = 1;
+        this.raio = Math.random() * 3 + 1;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += 0.08;
+        this.alpha -= 0.018;
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.raio, 0, Math.PI * 2);
+        ctx.fillStyle = this.cor;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    let particulas = [];
+    const cores = ['#e8a0b0','#f5dde3','#c0392b','#ff6b8a','#ffffff','#ffb3c6'];
+
+    function explodir(x, y) {
+      const cor = cores[Math.floor(Math.random() * cores.length)];
+      for (let i = 0; i < 60; i++) particulas.push(new Particula(x, y, cor));
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particulas = particulas.filter(p => p.alpha > 0);
+      particulas.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    // dispara fogos quando a seção final aparecer
+    const secaoFinal = document.getElementById('final');
+    let fogosAtivos = false;
+    const observerFinal = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && !fogosAtivos) {
+        fogosAtivos = true;
+        let count = 0;
+        const intervalo = setInterval(() => {
+          explodir(
+            Math.random() * canvas.width,
+            Math.random() * canvas.height * 0.6
+          );
+          count++;
+          if (count > 20) clearInterval(intervalo);
+        }, 300);
+      }
+    }, { threshold: 0.3 });
+    observerFinal.observe(secaoFinal);
+  </script>
+</body>
+</html>
